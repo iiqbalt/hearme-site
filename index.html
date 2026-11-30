@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HearMe: lirik lagu YouTube di VS Code</title>
+<meta name="description" content="HearMe menampilkan lirik lagu YouTube yang sedang kamu putar di panel samping VS Code. Gratis, berjalan di komputermu, tanpa akun dan tanpa pelacakan.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32">HearMe</a>
+    <nav class="site-nav" aria-label="Utama">
+      <a href="./" aria-current="page">Beranda</a>
+      <a href="bantuan/">Bantuan</a>
+      <a href="privasi/">Privasi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Lirik lagu YouTube, di VS Code</h1>
+        <p class="lead">Putar lagu di YouTube, dan liriknya muncul di panel samping VS Code. Bergulir mengikuti lagu, tanpa berpindah jendela. Cocok untuk coding sambil dengar musik.</p>
+        <div class="cta">
+          <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode">Pasang untuk VS Code</a>
+          <a class="btn ghost" href="https://chromewebstore.google.com/detail/hearme/dbcnhhmjdfhmcmjaebjkkjiikjhifpck">Pasang untuk Chrome</a>
+        </div>
+        <p class="note">Gratis. Perlu kedua extension: yang di Chrome membaca video, yang di VS Code menampilkan liriknya.</p>
+      </div>
+      <div class="shot">
+        <img src="assets/img/screenshot-1-lirik-mengikuti-lagu.png" width="1280" height="800" alt="Panel HearMe di VS Code menampilkan lirik lagu contoh, dengan baris yang sedang dinyanyikan ditandai tebal dan garis biru di kiri.">
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Yang bisa dilakukan</h2>
+      <div class="grid">
+        <div class="card"><h3>Lirik ikut bergulir</h3><p>Baris yang sedang dinyanyikan ditandai. Kalau tidak ada versi sinkron, lirik tampil lengkap dan bisa digulir sendiri.</p></div>
+        <div class="card"><h3>Hanya untuk musik</h3><p>Podcast dan video bicara tidak diberi lirik. Lagu <strong>cover</strong> memakai lirik lagu aslinya.</p></div>
+        <div class="card"><h3>Lirik meleset? Klik barisnya</h3><p>Klik baris yang sedang kamu dengar untuk menyinkronkan, lalu haluskan atau urungkan dari pesan yang muncul.</p></div>
+        <div class="card"><h3>Romaji Jepang dan Korea</h3><p>Cara baca huruf Latin di bawah tiap baris, supaya bisa dibaca tanpa bisa membaca huruf aslinya. Bisa dimatikan.</p></div>
+        <div class="card"><h3>Penampilan live dan kompilasi</h3><p>Daftar lagu dibaca dari deskripsi video, dan lirik berganti sendiri mengikuti video.</p></div>
+        <div class="card"><h3>Ikut tab yang kamu putar</h3><p>Panel mengikuti tab Chrome yang sedang kamu putar, juga saat kamu berpindah antar tab.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="pasang">
+    <div class="wrap">
+      <h2>Cara memasang</h2>
+      <ol class="steps measure">
+        <li>Pasang <a href="https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode"><strong>HearMe untuk VS Code</strong></a> dari VS Code Marketplace.</li>
+        <li>Pasang <a href="https://chromewebstore.google.com/detail/hearme/dbcnhhmjdfhmcmjaebjkkjiikjhifpck"><strong>HearMe untuk Chrome</strong></a> dari Chrome Web Store.</li>
+        <li>Buka panel <strong>HearMe</strong> di bilah samping VS Code, lalu putar lagu di youtube.com. Liriknya muncul dalam beberapa detik.</li>
+      </ol>
+      <p class="note" style="margin-top:1.2rem">Butuh Google Chrome dan VS Code 1.85 atau lebih baru. Tidak ada yang perlu dijalankan manual; pembaruan datang otomatis dari toko. Ada kendala? Lihat <a href="bantuan/">halaman bantuan</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Sekilas tampilannya</h2>
+      <p class="note measure">Semua teks lagu pada gambar ini karangan sendiri, bukan lirik asli.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/screenshot-2-klik-untuk-sinkron.png" width="1280" height="800" loading="lazy" alt="Panel HearMe dengan pesan &quot;Sinkron diatur -4,2s&quot; dan tombol −0,1, +0,1, dan Urungkan di atas lirik.">
+          <figcaption>Klik baris yang sedang terdengar untuk menyinkronkan lirik.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/screenshot-3-romaji.png" width="1280" height="800" loading="lazy" alt="Lirik berhuruf Jepang di panel HearMe dengan romaji di bawah tiap baris.">
+          <figcaption>Romaji di bawah tiap baris untuk lirik Jepang dan Korea.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/screenshot-4-beberapa-lagu.png" width="1280" height="800" loading="lazy" alt="Panel HearMe untuk video berisi tiga lagu: daftar lagu dengan lagu kedua ditandai, dan lirik lagu itu di bawahnya.">
+          <figcaption>Video berisi beberapa lagu: daftar di atas, lirik di bawahnya.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/screenshot-5-berjalan-di-komputermu.png" width="1280" height="800" loading="lazy" alt="Alur Chrome, lalu server lokal di 127.0.0.1, lalu panel lirik di VS Code, semuanya di komputermu; tanpa akun, analitik, atau iklan.">
+          <figcaption>Semuanya berjalan di komputermu.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="privasi-singkat">
+    <div class="wrap">
+      <h2>Privasi</h2>
+      <div class="measure">
+        <p>HearMe <strong>tidak punya server, akun, analitik, telemetri, atau iklan</strong>. Semua pengolahan terjadi di komputermu.</p>
+        <p>Yang keluar dari komputer hanya dua jenis permintaan: ke <strong>lrclib.net</strong> (judul dan artis lagu, untuk mencari lirik) dan ke <strong>youtube.com</strong> (ID video, untuk membaca judul dan deskripsinya). Lirik yang sudah ditemukan disimpan di komputermu.</p>
+        <p><a href="privasi/">Baca kebijakan privasi lengkap</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dukung">
+    <div class="wrap">
+      <h2>Dukung</h2>
+      <div class="support">
+        <a href="https://saweria.co/iiqbalt"><img src="assets/support-qr.svg" width="152" height="152" alt="QR halaman dukungan di Saweria"></a>
+        <div class="measure">
+          <p>HearMe gratis, dan akan tetap begitu. Kalau terbantu dan ingin mentraktir kopi, kamu bisa mendukung lewat <a href="https://saweria.co/iiqbalt">Saweria</a> atau memindai QR ini. Sepenuhnya sukarela, dan tidak ada fitur yang dikunci.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>HearMe. Lirik yang ditampilkan berasal dari <a href="https://lrclib.net">LRCLIB</a>; hak ciptanya tetap milik pemiliknya.</p>
+    <ul>
+      <li><a href="bantuan/">Bantuan</a></li>
+      <li><a href="privasi/">Privasi</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

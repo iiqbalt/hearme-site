@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi HearMe</title>
+<meta name="description" content="Data apa yang disentuh HearMe dan ke mana perginya: semua pengolahan di komputermu, tanpa server, akun, analitik, atau iklan.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">HearMe</a>
+    <nav class="site-nav" aria-label="Utama">
+      <a href="../">Beranda</a>
+      <a href="../bantuan/">Bantuan</a>
+      <a href="./" aria-current="page">Privasi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi" class="doc">
+  <div class="wrap">
+    <div class="measure">
+      <h1>Kebijakan Privasi HearMe</h1>
+      <p class="meta">Terakhir diperbarui: 2026-11-29</p>
+
+      <p>HearMe adalah dua extension yang bekerja berpasangan: extension <strong>Chrome</strong> (membaca video YouTube yang sedang diputar) dan extension <strong>VS Code</strong> (mencari dan menampilkan liriknya). Dokumen ini menjelaskan data apa yang disentuh dan ke mana perginya.</p>
+
+      <h2>Ringkasnya</h2>
+      <ul>
+        <li>Semua pengolahan terjadi <strong>di komputermu</strong>.</li>
+        <li>HearMe <strong>tidak punya server, akun, analitik, telemetri, atau iklan</strong>, dan tidak menjual atau membagikan data.</li>
+        <li>Yang keluar dari komputermu hanya dua jenis permintaan web, dijelaskan di bawah.</li>
+      </ul>
+
+      <h2>Data yang dibaca</h2>
+      <p>Extension Chrome hanya aktif di halaman <code>https://www.youtube.com/</code>. Di sana ia membaca:</p>
+      <ul>
+        <li>ID video (dari alamat halaman), judul video, nama channel, dan durasi;</li>
+        <li>status pemutaran: sedang diputar atau dijeda, posisi, dan kecepatan.</li>
+      </ul>
+      <p>Ia <strong>tidak</strong> membaca akun, kata sandi, riwayat penelusuran, isi komentar, atau halaman selain youtube.com. Data itu dikirim ke <strong>server lokal HearMe di komputer yang sama</strong> (<code>127.0.0.1</code>), yang dijalankan oleh extension VS Code. Data itu tidak dikirim ke server jarak jauh milik HearMe, karena HearMe tidak punya server.</p>
+
+      <h2>Permintaan yang keluar dari komputermu</h2>
+      <p>Server lokal membuat dua jenis permintaan ke internet:</p>
+      <ol>
+        <li><strong>youtube.com</strong>: membuka halaman <code>watch?v=&lt;ID video&gt;</code> untuk membaca judul, kategori, durasi, dan deskripsi video. Yang dikirim: ID video.</li>
+        <li><strong>lrclib.net</strong> (<a href="https://lrclib.net">LRCLIB</a>, basis data lirik komunitas): mencari lirik. Yang dikirim: judul dan artis lagu (yang sudah dibersihkan dari judul video).</li>
+      </ol>
+      <p>Seperti setiap permintaan web, kedua layanan itu melihat alamat IP dan jenis peramban yang dipakai. Kebijakan privasi masing-masing berlaku untuk bagian itu.</p>
+
+      <h2>Data yang disimpan di komputermu</h2>
+      <ul>
+        <li><strong>Cache lirik</strong> di <code>~/.hearme/cache</code> (satu berkas per video): ID video, judul, hasil pencarian, dan lirik yang ditemukan.</li>
+        <li><strong>Preferensimu</strong> di penyimpanan VS Code: koreksi sinkron per lagu, ukuran huruf, pilihan romaji, dan keadaan daftar lagu.</li>
+      </ul>
+      <p>Semuanya tetap di komputermu. Kamu bisa menghapus cache dengan menghapus folder itu, dan preferensi hilang saat extension dihapus.</p>
+
+      <h2>Izin extension Chrome</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Izin</th><th scope="col">Untuk apa</th></tr></thead>
+          <tbody>
+            <tr><td><code>https://www.youtube.com/*</code></td><td>membaca video yang diputar di halaman YouTube</td></tr>
+            <tr><td><code>http://127.0.0.1/*</code></td><td>mengirim info video ke server lokal di komputermu sendiri</td></tr>
+            <tr><td><code>scripting</code></td><td>memasukkan skrip pembaca ke tab YouTube yang sudah terbuka saat extension baru dipasang, supaya tidak perlu memuat ulang tab</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>HearMe tidak memakai kode jarak jauh: seluruh kode ada di dalam paket extension.</p>
+
+      <h2>Dukungan sukarela</h2>
+      <p>Tombol "Dukung" membuka halaman <a href="https://saweria.co/iiqbalt">Saweria</a> di peramban kalau kamu mengkliknya. HearMe tidak mengirim data apa pun ke sana, dan Saweria memiliki kebijakan privasinya sendiri.</p>
+
+      <h2>Perubahan dan kontak</h2>
+      <p>Bila kebijakan ini berubah, tanggal di atas diperbarui dan perubahannya dicatat di CHANGELOG. Pertanyaan atau permintaan terkait privasi: <a href="mailto:iqbal.taufiqurrochman@gmail.com"><code>iqbal.taufiqurrochman@gmail.com</code></a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>HearMe. Lirik yang ditampilkan berasal dari <a href="https://lrclib.net">LRCLIB</a>; hak ciptanya tetap milik pemiliknya.</p>
+    <ul>
+      <li><a href="../bantuan/">Bantuan</a></li>
+      <li><a href="./">Privasi</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

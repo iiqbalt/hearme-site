@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bantuan HearMe</title>
+<meta name="description" content="Cara memakai HearMe dan mengatasi masalah umum: panel tidak menampilkan lirik, lirik meleset, atau peringatan berbeda versi.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">HearMe</a>
+    <nav class="site-nav" aria-label="Utama">
+      <a href="../">Beranda</a>
+      <a href="./" aria-current="page">Bantuan</a>
+      <a href="../privasi/">Privasi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi" class="doc">
+  <div class="wrap">
+    <div class="measure">
+      <h1>Bantuan</h1>
+      <p class="meta">Cara memakai HearMe dan mengatasi masalah yang paling sering muncul.</p>
+
+      <h2>Memasang</h2>
+      <ol>
+        <li>Pasang <a href="https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode">HearMe untuk VS Code</a> dari VS Code Marketplace.</li>
+        <li>Pasang <a href="https://chromewebstore.google.com/detail/hearme/dbcnhhmjdfhmcmjaebjkkjiikjhifpck">HearMe untuk Chrome</a> dari Chrome Web Store.</li>
+        <li>Buka panel <strong>HearMe</strong> di bilah samping VS Code, lalu putar lagu di youtube.com.</li>
+      </ol>
+      <p>Cukup sekali. Setelah itu tidak ada yang perlu dijalankan manual, dan pembaruan datang otomatis dari toko. Kamu butuh Google Chrome dan VS Code 1.85 atau lebih baru, serta koneksi internet untuk mengambil lirik. Opsional: seret panel ke <strong>Secondary Side Bar</strong> di kanan supaya tidak berebut tempat dengan explorer.</p>
+
+      <h2>Arti tampilan di panel</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Tampilan</th><th scope="col">Artinya</th></tr></thead>
+          <tbody>
+            <tr><td>Menyambungkan ke server HearMe…</td><td>Server sedang dinyalakan. Bila bertahan, port-nya mungkin dipakai program lain.</td></tr>
+            <tr><td>Menunggu video YouTube</td><td>Belum ada video yang diputar di Chrome yang terpasang extension.</td></tr>
+            <tr><td>Bukan musik</td><td>Video dianggap podcast atau konten bicara. Klik <strong>Ini musik, cari liriknya</strong> bila salah.</td></tr>
+            <tr><td>Perkiraan (cover/live?)</td><td>Video ini cover, live, atau versi lain. Liriknya diambil dari rekaman asli, jadi sinkronnya bisa bergeser. Klik baris yang sedang terdengar untuk menyinkronkan.</td></tr>
+            <tr><td>Lirik tidak ketemu</td><td>Tidak ada di LRCLIB. Ketik judul di kotak cari.</td></tr>
+            <tr><td>Tidak ada lirik</td><td>Kemungkinan musik instrumental.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Mengatur sinkron dan tampilan</h2>
+      <ul>
+        <li><strong>Lirik meleset? Klik saja baris yang sedang kamu dengar.</strong> Sinkron dihitung otomatis. Muncul pesan singkat dengan <code>−0,1</code> dan <code>+0,1</code> untuk menghaluskan, dan <strong>Urungkan</strong>.</li>
+        <li><strong>Atur</strong> membuka laci berisi pilihan versi lirik, tombol sinkron, dan ukuran huruf <strong>A− / A+</strong>. Tanda <strong>−</strong> membuat lirik lebih lambat, <strong>+</strong> lebih cepat.</li>
+        <li><strong>Sinkron dan ukuran huruf diingat</strong>, bahkan setelah VS Code ditutup. Sinkron diingat per lagu, jadi koreksi cukup sekali.</li>
+        <li><strong>Romaji</strong> (hanya untuk lirik Jepang atau Korea): laci <strong>Atur</strong> punya kotak untuk menampilkan atau menyembunyikan cara baca di bawah tiap baris. Bacaan kanji kadang meleset; hasilnya untuk membantu membaca, bukan transliterasi baku.</li>
+        <li><strong>Cari</strong> membuka kotak cari manual. Saat lirik tidak ketemu, kotak cari langsung tampil.</li>
+        <li>Menggulir sendiri menghentikan pengikutan otomatis <strong>sementara</strong>; panel kembali ke baris yang dinyanyikan setelah 8 detik tanpa kamu menggulir. Tombol <strong>Ke baris sekarang</strong> muncul bila baris yang dinyanyikan ada di luar layar.</li>
+      </ul>
+
+      <h2>Video berisi beberapa lagu</h2>
+      <p>Untuk penampilan live atau kompilasi yang daftar lagunya ada di deskripsi, panel menampilkan <strong>daftar lagu</strong> di atas dan <strong>lirik satu lagu</strong> di bawahnya. Lagu yang sedang diputar ditandai ▶, dan lirik berganti sendiri saat video berpindah lagu. Klik lagu lain untuk melihat liriknya tanpa mengganggu pemutaran; tombol <strong>Ikuti video</strong> mengembalikan ke lagu yang diputar.</p>
+      <p>Waktu mulai bertanda <code>~</code> berarti <strong>perkiraan</strong>: video tanpa timestamp hanya bisa ditebak dari durasi lagu, jadi bisa meleset. Klik baris lirik yang sedang terdengar untuk memperbaikinya.</p>
+      <p>Belum didukung: video berisi beberapa lagu yang daftarnya hanya ada di judul atau di kalimat deskripsi. Panel menampilkan pesan dan kotak cari manual.</p>
+
+      <h2>Masalah umum</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Masalah</th><th scope="col">Coba ini</th></tr></thead>
+          <tbody>
+            <tr><td>Panel bertahan di "Menyambungkan…"</td><td>Buka Command Palette (<code>Ctrl+Shift+P</code>) lalu pilih <strong>HearMe: Tampilkan log</strong>. Bila port <code>17317</code> dipakai program lain, tutup program itu atau hubungi kami di bawah.</td></tr>
+            <tr><td>Panel "Menunggu video" padahal video diputar</td><td>Pastikan extension Chrome aktif di profil yang benar. Bila baru dipasang dan tidak terdeteksi, muat ulang tab YouTube.</td></tr>
+            <tr><td>Lirik berganti-ganti sendiri antar lagu</td><td>Ada lebih dari satu tab YouTube yang memutar atau terbuka, atau extension terpasang di dua profil Chrome. HearMe hanya mengikuti tab yang terakhir kamu putar. Bila masih terjadi, kirim isi log.</td></tr>
+            <tr><td>Lirik sinkron terlalu cepat atau terlalu lambat</td><td>Klik baris lirik yang sedang terdengar, atau buka <strong>Atur</strong> dan pakai tombol sinkron. Lirik sinkron disusun untuk satu rekaman tertentu, jadi video dengan intro tambahan, versi live, atau cover bisa bergeser tetap. Bila meleset berubah-ubah (bukan tetap), kemungkinan itu bug: kirim isi log dan kapan terjadinya.</td></tr>
+            <tr><td>Lirik tidak muncul untuk video tertentu</td><td>Buka <strong>HearMe: Tampilkan log</strong>. Barisnya menunjukkan kueri yang dicari dan berapa hasil yang lolos penyaringan. Kirim baris itu bersama alamat videonya.</td></tr>
+            <tr><td>Lirik baru muncul beberapa detik setelah menutup jendela VS Code lain</td><td>Wajar. Jendela yang tersisa mengambil alih server, dan Chrome mengirim ulang info video tiap 15 detik.</td></tr>
+            <tr><td>Panel menampilkan peringatan "berbeda versi"</td><td>Versi server atau extension Chrome tidak cocok dengan extension VS Code (versi tampil kecil di bawah panel). Paling sering ada jendela VS Code lain yang masih membuka versi lama dan memegang server: tutup <strong>semua</strong> jendela VS Code lalu buka lagi. Bila versi Chrome yang lama, tunggu pembaruan dari Chrome Web Store, atau muat ulang extension di <code>chrome://extensions</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Tidak menemukan jawabannya?</h2>
+      <div class="callout">
+        <p>Kirim email ke <a href="mailto:iqbal.taufiqurrochman@gmail.com"><code>iqbal.taufiqurrochman@gmail.com</code></a>. Sertakan versi HearMe (tertera kecil di bawah panel), alamat video yang bermasalah, dan isi <strong>HearMe: Tampilkan log</strong> bila ada. Baca dulu isi log sebelum mengirim, dan hapus bagian yang tidak ingin kamu bagikan.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>HearMe. Lirik yang ditampilkan berasal dari <a href="https://lrclib.net">LRCLIB</a>; hak ciptanya tetap milik pemiliknya.</p>
+    <ul>
+      <li><a href="./">Bantuan</a></li>
+      <li><a href="../privasi/">Privasi</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
