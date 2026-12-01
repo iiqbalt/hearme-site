@@ -5,19 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kebijakan Privasi HearMe</title>
 <meta name="description" content="Data apa yang disentuh HearMe dan ke mana perginya: semua pengolahan di komputermu, tanpa server, akun, analitik, atau iklan.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke isi</a>
-<header class="site-header">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">HearMe</a>
-    <nav class="site-nav" aria-label="Utama">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="28" height="28">HearMe</a>
+    <nav class="main" aria-label="Utama">
       <a href="../">Beranda</a>
+      <a href="../perkembangan/">Perkembangan</a>
       <a href="../bantuan/">Bantuan</a>
       <a href="./" aria-current="page">Privasi</a>
+      <a class="btn primary sm" href="https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode">Pasang</a>
     </nav>
   </div>
 </header>
@@ -26,9 +28,9 @@
   <div class="wrap">
     <div class="measure">
       <h1>Kebijakan Privasi HearMe</h1>
-      <p class="meta">Terakhir diperbarui: 2026-11-29</p>
+      <p class="meta">Terakhir diperbarui: 2026-12-01</p>
 
-      <p>HearMe adalah dua extension yang bekerja berpasangan: extension <strong>Chrome</strong> (membaca video YouTube yang sedang diputar) dan extension <strong>VS Code</strong> (mencari dan menampilkan liriknya). Dokumen ini menjelaskan data apa yang disentuh dan ke mana perginya.</p>
+      <p>HearMe adalah dua extension yang bekerja berpasangan: extension <strong>Chrome</strong> (membaca lagu atau video yang sedang diputar di YouTube dan, bila kamu menyalakannya, di Spotify Web Player) dan extension <strong>VS Code</strong> (mencari dan menampilkan liriknya). Dokumen ini menjelaskan data apa yang disentuh dan ke mana perginya.</p>
 
       <h2>Ringkasnya</h2>
       <ul>
@@ -38,24 +40,33 @@
       </ul>
 
       <h2>Data yang dibaca</h2>
-      <p>Extension Chrome hanya aktif di halaman <code>https://www.youtube.com/</code>. Di sana ia membaca:</p>
+      <p>Extension Chrome hanya aktif di dua situs, dan tidak membaca halaman lain.</p>
+      <p><strong>YouTube</strong> (<code>https://www.youtube.com/</code>) aktif sejak extension dipasang. Di sana ia membaca:</p>
       <ul>
         <li>ID video (dari alamat halaman), judul video, nama channel, dan durasi;</li>
         <li>status pemutaran: sedang diputar atau dijeda, posisi, dan kecepatan.</li>
       </ul>
-      <p>Ia <strong>tidak</strong> membaca akun, kata sandi, riwayat penelusuran, isi komentar, atau halaman selain youtube.com. Data itu dikirim ke <strong>server lokal HearMe di komputer yang sama</strong> (<code>127.0.0.1</code>), yang dijalankan oleh extension VS Code. Data itu tidak dikirim ke server jarak jauh milik HearMe, karena HearMe tidak punya server.</p>
+      <p><strong>Spotify Web Player</strong> (<code>https://open.spotify.com/</code>) <strong>mati secara bawaan</strong>. Ia baru aktif setelah kamu menyalakan saklar Spotify di popup ikon HearMe dan menyetujui dialog izin dari Chrome. Kamu bisa mencabut izin itu kapan saja dengan mematikan saklar yang sama. Saat aktif, ia membaca:</p>
+      <ul>
+        <li>judul, artis, dan album lagu yang sedang diputar (dari info media yang ditampilkan halaman);</li>
+        <li>posisi dan panjang lagu (dari bilah progres), dan status putar atau jeda (dari tombol putar).</li>
+      </ul>
+      <p>Ia <strong>tidak</strong> membaca akun, kata sandi, riwayat penelusuran, isi komentar, daftar putar, pustaka, atau bagian lain dari halaman Spotify. Ia tidak mengunduh atau merekam audio, tidak menghubungi Spotify, dan tidak menyimpan atau meneruskan konten Spotify selain judul dan artis lagu untuk mencari lirik (lihat di bawah). Satu-satunya perubahan pada halaman Spotify adalah atribut <code>data-hm-reader</code> berisi kode acak di elemen <code>&lt;html&gt;</code>, penanda agar hanya satu salinan skrip yang melapor. Halaman bisa melihat atribut itu; isinya tidak bermakna dan tidak dikirim ke mana pun.</p>
+      <p>Semua yang dibaca dikirim ke <strong>server lokal HearMe di komputer yang sama</strong> (<code>127.0.0.1</code>), yang dijalankan oleh extension VS Code. Data itu tidak dikirim ke server jarak jauh milik HearMe, karena HearMe tidak punya server.</p>
+      <p>Popup ikon HearMe menampilkan apa yang sedang diputar. Untuk itu ia menanyai tab YouTube dan Spotify yang terbuka, dan memeriksa apakah server lokal menyala. Hasilnya hanya ditampilkan di popup; tidak disimpan dan tidak dikirim ke mana pun.</p>
 
       <h2>Permintaan yang keluar dari komputermu</h2>
       <p>Server lokal membuat dua jenis permintaan ke internet:</p>
       <ol>
-        <li><strong>youtube.com</strong>: membuka halaman <code>watch?v=&lt;ID video&gt;</code> untuk membaca judul, kategori, durasi, dan deskripsi video. Yang dikirim: ID video.</li>
-        <li><strong>lrclib.net</strong> (<a href="https://lrclib.net">LRCLIB</a>, basis data lirik komunitas): mencari lirik. Yang dikirim: judul dan artis lagu (yang sudah dibersihkan dari judul video).</li>
+        <li><strong>youtube.com</strong>: membuka halaman <code>watch?v=&lt;ID video&gt;</code> untuk membaca judul, kategori, durasi, dan deskripsi video. Yang dikirim: ID video. Hanya untuk video YouTube; lagu Spotify tidak memicu permintaan ini.</li>
+        <li><strong>lrclib.net</strong> (<a href="https://lrclib.net">LRCLIB</a>, basis data lirik komunitas): mencari lirik. Yang dikirim: judul dan artis lagu (untuk video YouTube sudah dibersihkan dari judul video; untuk Spotify diambil dari info lagu).</li>
       </ol>
+      <p>HearMe tidak membuat permintaan apa pun ke Spotify.</p>
       <p>Seperti setiap permintaan web, kedua layanan itu melihat alamat IP dan jenis peramban yang dipakai. Kebijakan privasi masing-masing berlaku untuk bagian itu.</p>
 
       <h2>Data yang disimpan di komputermu</h2>
       <ul>
-        <li><strong>Cache lirik</strong> di <code>~/.hearme/cache</code> (satu berkas per video): ID video, judul, hasil pencarian, dan lirik yang ditemukan.</li>
+        <li><strong>Cache lirik</strong> di <code>~/.hearme/cache</code> (satu berkas per video atau lagu): pengenalnya, judul, hasil pencarian, dan lirik yang ditemukan. Untuk lagu Spotify, pengenalnya berupa kode yang dihitung dari artis dan judul.</li>
         <li><strong>Preferensimu</strong> di penyimpanan VS Code: koreksi sinkron per lagu, ukuran huruf, pilihan romaji, dan keadaan daftar lagu.</li>
       </ul>
       <p>Semuanya tetap di komputermu. Kamu bisa menghapus cache dengan menghapus folder itu, dan preferensi hilang saat extension dihapus.</p>
@@ -66,8 +77,9 @@
           <thead><tr><th scope="col">Izin</th><th scope="col">Untuk apa</th></tr></thead>
           <tbody>
             <tr><td><code>https://www.youtube.com/*</code></td><td>membaca video yang diputar di halaman YouTube</td></tr>
-            <tr><td><code>http://127.0.0.1/*</code></td><td>mengirim info video ke server lokal di komputermu sendiri</td></tr>
-            <tr><td><code>scripting</code></td><td>memasukkan skrip pembaca ke tab YouTube yang sudah terbuka saat extension baru dipasang, supaya tidak perlu memuat ulang tab</td></tr>
+            <tr><td><code>http://127.0.0.1/*</code></td><td>mengirim info video atau lagu ke server lokal di komputermu sendiri</td></tr>
+            <tr><td><code>https://open.spotify.com/*</code> (<strong>opsional</strong>, diminta saat kamu menyalakan saklar Spotify)</td><td>membaca lagu yang diputar di Spotify Web Player</td></tr>
+            <tr><td><code>scripting</code></td><td>memasukkan skrip pembaca ke tab YouTube yang sudah terbuka saat extension baru dipasang, dan mendaftarkan serta memasukkan skrip pembaca Spotify setelah kamu memberi izin Spotify, supaya tidak perlu memuat ulang tab</td></tr>
           </tbody>
         </table>
       </div>
@@ -86,6 +98,7 @@
   <div class="wrap">
     <p>HearMe. Lirik yang ditampilkan berasal dari <a href="https://lrclib.net">LRCLIB</a>; hak ciptanya tetap milik pemiliknya.</p>
     <ul>
+      <li><a href="../perkembangan/">Perkembangan</a></li>
       <li><a href="../bantuan/">Bantuan</a></li>
       <li><a href="./">Privasi</a></li>
     </ul>

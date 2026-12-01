@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bantuan HearMe</title>
-<meta name="description" content="Cara memakai HearMe dan mengatasi masalah umum: panel tidak menampilkan lirik, lirik meleset, atau peringatan berbeda versi.">
-<meta name="color-scheme" content="light dark">
+<meta name="description" content="Cara memakai HearMe dengan YouTube dan Spotify, dan mengatasi masalah umum: panel tidak menampilkan lirik, lirik meleset, atau peringatan berbeda versi.">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke isi</a>
-<header class="site-header">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">HearMe</a>
-    <nav class="site-nav" aria-label="Utama">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="28" height="28">HearMe</a>
+    <nav class="main" aria-label="Utama">
       <a href="../">Beranda</a>
+      <a href="../perkembangan/">Perkembangan</a>
       <a href="./" aria-current="page">Bantuan</a>
       <a href="../privasi/">Privasi</a>
+      <a class="btn primary sm" href="https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode">Pasang</a>
     </nav>
   </div>
 </header>
@@ -32,9 +34,19 @@
       <ol>
         <li>Pasang <a href="https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode">HearMe untuk VS Code</a> dari VS Code Marketplace.</li>
         <li>Pasang <a href="https://chromewebstore.google.com/detail/hearme/dbcnhhmjdfhmcmjaebjkkjiikjhifpck">HearMe untuk Chrome</a> dari Chrome Web Store.</li>
-        <li>Buka panel <strong>HearMe</strong> di bilah samping VS Code, lalu putar lagu di youtube.com.</li>
+        <li>Buka panel <strong>HearMe</strong> di bilah samping VS Code, lalu putar lagu di youtube.com. Untuk Spotify, lihat bagian berikutnya.</li>
       </ol>
       <p>Cukup sekali. Setelah itu tidak ada yang perlu dijalankan manual, dan pembaruan datang otomatis dari toko. Kamu butuh Google Chrome dan VS Code 1.85 atau lebih baru, serta koneksi internet untuk mengambil lirik. Opsional: seret panel ke <strong>Secondary Side Bar</strong> di kanan supaya tidak berebut tempat dengan explorer.</p>
+
+      <h2>Memakai Spotify</h2>
+      <p>HearMe mulai versi <strong>0.6.0</strong> mendukung <strong>Spotify Web Player</strong> (open.spotify.com) di Chrome, bukan aplikasi desktop Spotify. Versi itu sedang disiapkan untuk terbit di toko; bila popup ikon HearMe belum punya saklar Spotify, extension-mu masih versi sebelumnya dan pembaruan akan datang otomatis. Spotify <strong>mati secara bawaan</strong>:</p>
+      <ol>
+        <li>Klik ikon <strong>HearMe</strong> di bilah alat Chrome (bila tidak terlihat, klik ikon puzzle lalu sematkan HearMe).</li>
+        <li>Nyalakan saklar <strong>Spotify</strong>, lalu setujui dialog izin dari Chrome. Izinnya hanya untuk open.spotify.com.</li>
+        <li>Putar lagu di open.spotify.com. Liriknya muncul di panel HearMe.</li>
+      </ol>
+      <p>Mematikan saklar yang sama mencabut izinnya. Popup juga menunjukkan <strong>lagu yang sedang berjalan</strong> (dari YouTube atau Spotify) dan apakah server tersambung. Bila YouTube dan Spotify sama-sama aktif, yang ditampilkan adalah yang sedang memutar, lalu yang terakhir beralih.</p>
+      <p>Hal yang perlu diketahui: sesudah menggeser lagu di Spotify, posisi lirik bisa salah beberapa detik sebelum pulih. Iklan dan podcast di Spotify belum diuji. Lirik yang tersedia di LRCLIB kadang untuk versi rekaman yang berbeda dari yang kamu putar; klik baris yang sedang terdengar untuk menyinkronkan.</p>
 
       <h2>Arti tampilan di panel</h2>
       <div class="table-scroll">
@@ -42,7 +54,7 @@
           <thead><tr><th scope="col">Tampilan</th><th scope="col">Artinya</th></tr></thead>
           <tbody>
             <tr><td>Menyambungkan ke server HearMe…</td><td>Server sedang dinyalakan. Bila bertahan, port-nya mungkin dipakai program lain.</td></tr>
-            <tr><td>Menunggu video YouTube</td><td>Belum ada video yang diputar di Chrome yang terpasang extension.</td></tr>
+            <tr><td>Menunggu pemutaran dari Chrome</td><td>Belum ada video YouTube atau lagu Spotify yang diputar di Chrome yang terpasang extension. Spotify harus dinyalakan dulu lewat saklar di popup ikon HearMe.</td></tr>
             <tr><td>Bukan musik</td><td>Video dianggap podcast atau konten bicara. Klik <strong>Ini musik, cari liriknya</strong> bila salah.</td></tr>
             <tr><td>Perkiraan (cover/live?)</td><td>Video ini cover, live, atau versi lain. Liriknya diambil dari rekaman asli, jadi sinkronnya bisa bergeser. Klik baris yang sedang terdengar untuk menyinkronkan.</td></tr>
             <tr><td>Lirik tidak ketemu</td><td>Tidak ada di LRCLIB. Ketik judul di kotak cari.</td></tr>
@@ -72,11 +84,13 @@
           <thead><tr><th scope="col">Masalah</th><th scope="col">Coba ini</th></tr></thead>
           <tbody>
             <tr><td>Panel bertahan di "Menyambungkan…"</td><td>Buka Command Palette (<code>Ctrl+Shift+P</code>) lalu pilih <strong>HearMe: Tampilkan log</strong>. Bila port <code>17317</code> dipakai program lain, tutup program itu atau hubungi kami di bawah.</td></tr>
-            <tr><td>Panel "Menunggu video" padahal video diputar</td><td>Pastikan extension Chrome aktif di profil yang benar. Bila baru dipasang dan tidak terdeteksi, muat ulang tab YouTube.</td></tr>
+            <tr><td>Panel "Menunggu pemutaran" padahal sedang diputar</td><td>Pastikan extension Chrome aktif di profil yang benar. Bila baru dipasang dan tidak terdeteksi, muat ulang tab YouTube. Untuk Spotify, pastikan saklar Spotify di popup menyala.</td></tr>
+            <tr><td>Spotify diputar tapi tidak ada lirik</td><td>Buka popup ikon HearMe dan nyalakan saklar Spotify (tulisan "Nyalakan untuk lirik Spotify" menandakan saklarnya mati). Lalu muat ulang tab Spotify bila lagunya tidak terdeteksi.</td></tr>
+            <tr><td>Saklar Spotify tidak bisa dimatikan</td><td>Chrome menolak mencabut izinnya. Popup menampilkan petunjuknya: buka <code>chrome://extensions</code>, pilih HearMe, lalu atur <strong>Akses situs</strong>.</td></tr>
             <tr><td>Lirik berganti-ganti sendiri antar lagu</td><td>Ada lebih dari satu tab YouTube yang memutar atau terbuka, atau extension terpasang di dua profil Chrome. HearMe hanya mengikuti tab yang terakhir kamu putar. Bila masih terjadi, kirim isi log.</td></tr>
             <tr><td>Lirik sinkron terlalu cepat atau terlalu lambat</td><td>Klik baris lirik yang sedang terdengar, atau buka <strong>Atur</strong> dan pakai tombol sinkron. Lirik sinkron disusun untuk satu rekaman tertentu, jadi video dengan intro tambahan, versi live, atau cover bisa bergeser tetap. Bila meleset berubah-ubah (bukan tetap), kemungkinan itu bug: kirim isi log dan kapan terjadinya.</td></tr>
             <tr><td>Lirik tidak muncul untuk video tertentu</td><td>Buka <strong>HearMe: Tampilkan log</strong>. Barisnya menunjukkan kueri yang dicari dan berapa hasil yang lolos penyaringan. Kirim baris itu bersama alamat videonya.</td></tr>
-            <tr><td>Lirik baru muncul beberapa detik setelah menutup jendela VS Code lain</td><td>Wajar. Jendela yang tersisa mengambil alih server, dan Chrome mengirim ulang info video tiap 15 detik.</td></tr>
+            <tr><td>Lirik baru muncul beberapa detik setelah menutup jendela VS Code lain</td><td>Wajar. Jendela yang tersisa mengambil alih server, dan Chrome mengirim ulang info pemutaran tiap 5 detik.</td></tr>
             <tr><td>Panel menampilkan peringatan "berbeda versi"</td><td>Versi server atau extension Chrome tidak cocok dengan extension VS Code (versi tampil kecil di bawah panel). Paling sering ada jendela VS Code lain yang masih membuka versi lama dan memegang server: tutup <strong>semua</strong> jendela VS Code lalu buka lagi. Bila versi Chrome yang lama, tunggu pembaruan dari Chrome Web Store, atau muat ulang extension di <code>chrome://extensions</code>.</td></tr>
           </tbody>
         </table>
@@ -94,6 +108,7 @@
   <div class="wrap">
     <p>HearMe. Lirik yang ditampilkan berasal dari <a href="https://lrclib.net">LRCLIB</a>; hak ciptanya tetap milik pemiliknya.</p>
     <ul>
+      <li><a href="../perkembangan/">Perkembangan</a></li>
       <li><a href="./">Bantuan</a></li>
       <li><a href="../privasi/">Privasi</a></li>
     </ul>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perkembangan HearMe: yang sudah dikerjakan</title>
+<meta name="description" content="Linimasa perkembangan HearMe: fitur yang sudah ada dan perbaikan dari waktu ke waktu, dari lirik YouTube sampai Spotify.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="28" height="28">HearMe</a>
+    <nav class="main" aria-label="Utama">
+      <a href="../">Beranda</a>
+      <a href="./" aria-current="page">Perkembangan</a>
+      <a href="../bantuan/">Bantuan</a>
+      <a href="../privasi/">Privasi</a>
+      <a class="btn primary sm" href="https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode">Pasang</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi" class="doc">
+  <div class="wrap">
+    <div class="measure">
+      <h1>Perkembangan HearMe</h1>
+      <p class="meta">Yang sudah dikerjakan, dari yang terbaru.</p>
+      <p>Halaman ini merangkum apa yang berubah di HearMe dari waktu ke waktu. Versi sebelum 0.5.3 dikembangkan sebelum HearMe terbit di toko, jadi tanggalnya adalah tanggal pengembangan, bukan tanggal rilis. Hanya versi yang sudah terbit di toko yang bisa kamu pasang.</p>
+
+      <ol class="timeline">
+        <li>
+          <p class="when">Disiapkan <time datetime="2026-12-01">1 Desember 2026</time> <span class="tag">0.6.0</span> <span class="tag">belum terbit di toko</span></p>
+          <h2>Lirik untuk Spotify</h2>
+          <ul>
+            <li>Lirik juga untuk lagu yang diputar di Spotify Web Player (open.spotify.com), selain YouTube. Posisi lagunya dikoreksi supaya lirik tidak mendahului suara.</li>
+            <li>Izin untuk Spotify <strong>opsional</strong>: mati secara bawaan, Chrome baru memintanya saat kamu menyalakan saklar Spotify, dan bisa dicabut dari saklar yang sama.</li>
+            <li>Popup baru di ikon extension Chrome: status server, lagu yang sedang diputar (dari YouTube atau Spotify), dan saklar Spotify.</li>
+          </ul>
+        </li>
+
+        <li>
+          <p class="when"><time datetime="2026-11-29">29 November 2026</time> <span class="tag">0.5.3</span></p>
+          <h2>Tersedia di toko</h2>
+          <ul>
+            <li>Versi pertama yang diterbitkan ke VS Code Marketplace dan Chrome Web Store. Pembaruan selanjutnya datang otomatis dari toko.</li>
+          </ul>
+        </li>
+
+        <li>
+          <p class="when"><time datetime="2026-11-25">25 November 2026</time> <span class="tag">0.5.1</span> <span class="tag">0.5.2</span></p>
+          <h2>Dukungan sukarela dan perbaikan antar tab</h2>
+          <ul>
+            <li>Tombol kecil <strong>Dukung</strong> di kaki panel dengan kode QR Saweria. Tidak pernah muncul sendiri, dan tidak ada fitur yang dikunci.</li>
+            <li>Perbaikan: lirik sekarang ikut pindah ke tab Chrome yang baru kamu putar, termasuk saat tab sebelumnya hanya dijeda.</li>
+          </ul>
+        </li>
+
+        <li>
+          <p class="when"><time datetime="2026-11-24">24 November 2026</time> <span class="tag">0.5.0</span></p>
+          <h2>Romaji untuk lirik Jepang dan Korea</h2>
+          <ul>
+            <li>Cara baca huruf Latin di bawah tiap baris, supaya lirik berhuruf Jepang dan Korea bisa dibaca tanpa bisa membaca huruf aslinya.</li>
+            <li>Bisa dimatikan dari panel Atur. Saat dimatikan, kamus Jepang tidak dimuat sama sekali.</li>
+            <li>Romaji menyusul setelah lirik tampil, jadi tidak menunda liriknya.</li>
+          </ul>
+        </li>
+
+        <li>
+          <p class="when"><time datetime="2026-11-24">24 November 2026</time> <span class="tag">0.4.0</span> <span class="tag">0.4.1</span> <span class="tag">0.4.2</span> <span class="tag">0.4.3</span></p>
+          <h2>Video berisi beberapa lagu</h2>
+          <ul>
+            <li>Penampilan live dan kompilasi: daftar lagu dibaca dari deskripsi video, lalu panel menampilkan daftar di atas dan lirik satu lagu di bawahnya. Lirik berganti sendiri mengikuti video.</li>
+            <li>Daftar lagu bisa dilipat, dengan tombol untuk lompat ke lagu sebelumnya atau berikutnya.</li>
+            <li>Pengikutan otomatis menyala lagi sendiri setelah 8 detik tanpa menggulir.</li>
+            <li>Menyinkronkan lirik tidak lagi terus-menerus meminta konfirmasi pada lagu yang memang butuh geseran besar.</li>
+          </ul>
+        </li>
+
+        <li>
+          <p class="when"><time datetime="2026-11-23">23 November 2026</time> <span class="tag">0.3.0</span> <span class="tag">0.3.1</span> <span class="tag">0.3.2</span></p>
+          <h2>Panel lebih sederhana, sinkron lewat klik</h2>
+          <ul>
+            <li>Tampilan biasa hanya berisi judul, artis, jam, dan lirik. Pengaturan lain ada di balik tombol Atur dan Cari.</li>
+            <li>Menyinkronkan lirik cukup dengan mengklik baris yang sedang terdengar, tanpa mode khusus. Hasilnya bisa diurungkan atau dihaluskan ±0,1 detik.</li>
+            <li>Perbaikan: penilaian "bukan musik" yang keliru tidak lagi menempel selamanya, dan sinkron untuk lagu di tengah video panjang kini bekerja.</li>
+          </ul>
+        </li>
+
+        <li>
+          <p class="when"><time datetime="2026-11-23">23 November 2026</time> <span class="tag">0.2.0</span></p>
+          <h2>Penyetelan dan keterbacaan</h2>
+          <ul>
+            <li>Sinkron per lagu diingat, bahkan setelah VS Code ditutup. Ada juga ukuran huruf yang bisa diatur dan jam posisi lagu.</li>
+            <li>Tiga indikator yang menunjukkan bagian mana yang belum jalan: server, video dari Chrome, atau lirik.</li>
+            <li>Perbaikan: lirik tidak lagi tertinggal 1 sampai 3 detik, tidak melompat saat iklan atau buffering, dan tidak berganti bolak-balik antar tab.</li>
+          </ul>
+        </li>
+
+        <li>
+          <p class="when"><time datetime="2026-11-19">19 November 2026</time> <span class="tag">0.1.0</span></p>
+          <h2>Awal mula</h2>
+          <ul>
+            <li>Extension Chrome yang membaca video, server lokal yang dinyalakan oleh extension VS Code, dan panel lirik di bilah samping. Mendukung lagu tunggal dan cover, membedakan musik dari podcast, dan menyimpan hasil di komputermu.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <p class="note">Catatan lengkap tiap versi ikut dikemas bersama extension dan tampil di tab Changelog di halaman VS Code Marketplace.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>HearMe. Lirik yang ditampilkan berasal dari <a href="https://lrclib.net">LRCLIB</a>; hak ciptanya tetap milik pemiliknya.</p>
+    <ul>
+      <li><a href="./">Perkembangan</a></li>
+      <li><a href="../bantuan/">Bantuan</a></li>
+      <li><a href="../privasi/">Privasi</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

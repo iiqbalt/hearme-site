@@ -84,7 +84,7 @@ const mp = new Set([...all.matchAll(/marketplace\.visualstudio\.com\/items\?item
 if (mp.size !== 1 || ![...mp].every((i) => i === MARKETPLACE_ID)) fail(root, `itemName Marketplace harus ${MARKETPLACE_ID}, ditemukan: ${[...mp].join(", ") || "(tidak ada)"}`);
 
 // Berkas wajib.
-for (const f of [".nojekyll", "index.html", "404.html", "privasi/index.html", "bantuan/index.html", "assets/style.css", "assets/logo.svg"]) {
+for (const f of [".nojekyll", "index.html", "404.html", "privasi/index.html", "bantuan/index.html", "perkembangan/index.html", "assets/style.css", "assets/logo.svg"]) {
   if (!existsSync(join(root, f))) fail(join(root, f), "berkas wajib tidak ada");
 }
 

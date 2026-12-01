@@ -1,6 +1,6 @@
 # HearMe: situs
 
-Situs statis untuk [HearMe](https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode), extension yang menampilkan lirik lagu YouTube di panel samping VS Code. Isinya halaman beranda, bantuan, dan kebijakan privasi.
+Situs statis untuk [HearMe](https://marketplace.visualstudio.com/items?itemName=hearme.hearme-vscode), extension yang menampilkan lirik lagu YouTube di panel samping VS Code. Isinya halaman beranda, linimasa perkembangan, bantuan, dan kebijakan privasi.
 
 Dilayani GitHub Pages dari cabang `main`, folder akar. Alamatnya: <https://iiqbalt.github.io/hearme-site/>.
 
@@ -9,6 +9,7 @@ Dilayani GitHub Pages dari cabang `main`, folder akar. Alamatnya: <https://iiqba
 ```
 index.html            beranda
 bantuan/index.html    bantuan
+perkembangan/index.html  linimasa perkembangan (ditulis tangan dari CHANGELOG repositori HearMe)
 privasi/index.html    kebijakan privasi
 404.html              halaman tidak ditemukan (berdiri sendiri)
 assets/               gaya, logo, QR dukungan, tangkapan layar
