@@ -51,9 +51,12 @@
         <li>judul, artis, dan album lagu yang sedang diputar (dari info media yang ditampilkan halaman);</li>
         <li>posisi dan panjang lagu (dari bilah progres), dan status putar atau jeda (dari tombol putar).</li>
       </ul>
-      <p>Ia <strong>tidak</strong> membaca akun, kata sandi, riwayat penelusuran, isi komentar, daftar putar, pustaka, atau bagian lain dari halaman Spotify. Ia tidak mengunduh atau merekam audio, tidak menghubungi Spotify, dan tidak menyimpan atau meneruskan konten Spotify selain judul dan artis lagu untuk mencari lirik (lihat di bawah). Satu-satunya perubahan pada halaman Spotify adalah atribut <code>data-hm-reader</code> berisi kode acak di elemen <code>&lt;html&gt;</code>, penanda agar hanya satu salinan skrip yang melapor. Halaman bisa melihat atribut itu; isinya tidak bermakna dan tidak dikirim ke mana pun.</p>
+      <p>Ia <strong>tidak</strong> membaca akun, kata sandi, riwayat penelusuran, isi komentar, daftar putar, pustaka, atau bagian lain dari halaman Spotify. Ia tidak mengunduh atau merekam audio, tidak menghubungi Spotify, dan tidak menyimpan atau meneruskan konten Spotify selain judul dan artis lagu untuk mencari lirik (lihat di bawah). Ia tidak mengubah halaman Spotify.</p>
       <p>Semua yang dibaca dikirim ke <strong>server lokal HearMe di komputer yang sama</strong> (<code>127.0.0.1</code>), yang dijalankan oleh extension VS Code. Data itu tidak dikirim ke server jarak jauh milik HearMe, karena HearMe tidak punya server.</p>
       <p>Popup ikon HearMe menampilkan apa yang sedang diputar. Untuk itu ia menanyai tab YouTube dan Spotify yang terbuka, dan memeriksa apakah server lokal menyala. Hasilnya hanya ditampilkan di popup; tidak disimpan dan tidak dikirim ke mana pun.</p>
+
+      <h2>Spotify dan syarat penggunaannya</h2>
+      <p>Spotify melarang akses otomatis ke layanannya untuk melihat atau mengumpulkan informasi (User Guidelines Spotify). HearMe hanya membaca lagu yang sedang tampil di tab Spotify milikmu dan tidak menyalin atau menyimpan konten Spotify, tetapi Spotify belum menyatakan apakah pembacaan seperti ini diperbolehkan. Spotify bisa menganggapnya pelanggaran syarat penggunaan dan, dalam kasus terburuk, menindak akun Spotify-mu. Menyalakan fitur Spotify adalah pilihanmu dan menjadi risiko pribadimu. Karena itu fitur ini mati secara bawaan, dan HearMe menampilkan pemberitahuan ini sebelum kamu menyalakannya. HearMe tidak berafiliasi dengan, dan tidak didukung oleh, Spotify.</p>
 
       <h2>Permintaan yang keluar dari komputermu</h2>
       <p>Server lokal membuat dua jenis permintaan ke internet:</p>
