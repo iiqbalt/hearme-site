@@ -1,7 +1,7 @@
 // Pemeriksaan situs statis: node scripts/check.mjs
 // Tanpa dependensi. Gagal (exit 1) bila ada tautan rusak, sumber luar, atau tautan toko yang tidak konsisten.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -21,8 +21,17 @@ const CHROME_ID = "dbcnhhmjdfhmcmjaebjkkjiikjhifpck";
 const MARKETPLACE_ID = "hearme.hearme-vscode";
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)].map((m) => [m[1].toLowerCase(), m[2]]));
 
+// Berkas verifikasi kepemilikan Google Search Console: bukan halaman, hanya satu baris teks. Pengecualiannya sempit: harus di akar,
+// bernama google<16 heksadesimal>.html, dan isinya persis baris verifikasi untuk namanya sendiri. Selain itu dianggap halaman biasa.
+const GOOGLE_VERIFY_NAME = /^google[0-9a-f]{16}\.html$/;
+
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
+  const name = basename(file);
+  if (file === join(root, name) && GOOGLE_VERIFY_NAME.test(name)) {
+    if (html.trim() !== `google-site-verification: ${name}`) fail(file, `berkas verifikasi Google harus berisi persis "google-site-verification: ${name}"`);
+    continue;
+  }
   const is404 = file === join(root, "404.html");
 
   if (!/<html lang="id"/.test(html)) fail(file, 'butuh <html lang="id">');

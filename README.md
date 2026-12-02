@@ -12,6 +12,7 @@ bantuan/index.html    bantuan
 perkembangan/index.html  linimasa perkembangan (ditulis tangan dari CHANGELOG repositori HearMe)
 privasi/index.html    kebijakan privasi
 404.html              halaman tidak ditemukan (berdiri sendiri)
+google8380aaca520c1d7e.html  berkas verifikasi kepemilikan Google Search Console (jangan dihapus; dipakai untuk branding OAuth rilis otomatis)
 assets/               gaya, logo, QR dukungan, tangkapan layar
 scripts/check.mjs     pemeriksaan otomatis
 .nojekyll             mematikan pemrosesan Jekyll
