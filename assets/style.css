@@ -165,8 +165,10 @@ table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--line); }
 th { background: var(--panel2); font-weight: 650; }
 tr:last-child td { border-bottom: 0; }
-td:first-child { white-space: nowrap; }
-@media (max-width: 40rem) { td:first-child { white-space: normal; } }
+/* Kolom pertama (izin, tampilan, masalah) boleh turun baris, tapi dibatasi lebarnya supaya kolom penjelasan tidak terjepit. Alamat di dalam kode dijaga utuh di layar lebar. */
+td:first-child { width: 36%; min-width: 10rem; }
+td:first-child code { white-space: nowrap; }
+@media (max-width: 40rem) { td:first-child { width: auto; } td:first-child code { white-space: normal; } }
 .callout { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--ac); padding: 0.9rem 1.1rem; border-radius: 0 12px 12px 0; margin: 0 0 1.2rem; }
 .callout p:last-child { margin-bottom: 0; }
 
