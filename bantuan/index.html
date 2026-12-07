@@ -38,6 +38,22 @@
       </ol>
       <p>Cukup sekali. Setelah itu tidak ada yang perlu dijalankan manual, dan pembaruan datang otomatis dari toko. Kamu butuh Google Chrome dan VS Code 1.85 atau lebih baru, serta koneksi internet untuk mengambil lirik. Opsional: seret panel ke <strong>Secondary Side Bar</strong> di kanan supaya tidak berebut tempat dengan explorer.</p>
 
+      <h2>Memperbarui</h2>
+      <p>Bila HearMe dipasang dari toko, pembaruan datang <strong>otomatis</strong> dan kamu tidak perlu mencopot lalu memasang ulang. Tidak langsung: tiap peramban dan VS Code memeriksa pembaruan berkala, jadi beberapa saat setelah versi baru terbit, komputermu mungkin masih di versi lama. Kamu bisa memaksanya:</p>
+      <h3>VS Code</h3>
+      <ol>
+        <li>Buka panel <strong>Extensions</strong> (<code>Ctrl+Shift+X</code>) dan pilih <strong>HearMe</strong>. Bila ada tombol <strong>Update</strong>, klik. Atau jalankan perintah <strong>Extensions: Check for Extension Updates</strong> dari Command Palette (<code>Ctrl+Shift+P</code>).</li>
+        <li>Bila muncul tombol <strong>Restart Extensions</strong>, klik.</li>
+        <li><strong>Tutup semua jendela VS Code, lalu buka lagi.</strong> Server lokal HearMe dijalankan oleh salah satu jendela, jadi selama masih ada jendela yang memakai versi lama, server lamalah yang berjalan dan panel menampilkan peringatan "berbeda versi".</li>
+      </ol>
+      <h3>Chrome</h3>
+      <ol>
+        <li>Ketik <code>chrome://extensions</code> di bilah alamat, lalu nyalakan <strong>Developer mode</strong> (pojok kanan atas).</li>
+        <li>Klik tombol <strong>Update</strong> (di Chrome berbahasa Indonesia mungkin tertulis <strong>Perbarui</strong>) di bagian atas halaman. Versi HearMe tertera di kartunya.</li>
+      </ol>
+      <p>Tidak semua rilis mengubah kedua extension. Bila extension Chrome tidak berubah, toko Chrome tidak punya versi baru dan nomor versi di Chrome boleh lebih lama daripada di VS Code. Yang harus cocok hanya dua angka pertama (misalnya 0.6.x dengan 0.6.x).</p>
+      <p class="callout"><strong>Dipasang dari folder?</strong> Extension Chrome yang dipasang lewat <em>Load unpacked</em> (dari folder di komputer, bukan dari toko) <strong>tidak pernah diperbarui otomatis</strong>. Untuk memperbaruinya, ganti dengan versi dari <a href="https://chromewebstore.google.com/detail/hearme/dbcnhhmjdfhmcmjaebjkkjiikjhifpck">Chrome Web Store</a>: hapus salinan folder itu di <code>chrome://extensions</code>, lalu pasang dari toko. Jangan biarkan dua salinan aktif sekaligus, karena keduanya mengirim ke server lokal yang sama dan saling mengganggu. Salinan toko dan salinan folder bisa dibedakan di <code>chrome://extensions</code>: kartu salinan folder menampilkan lokasi folder di komputermu, sedangkan salinan toko tidak.</p>
+
       <h2>Memakai Spotify</h2>
       <p>HearMe mulai versi <strong>0.6.0</strong> mendukung <strong>Spotify Web Player</strong> (open.spotify.com) di Chrome, bukan aplikasi desktop Spotify. Bila popup ikon HearMe belum punya saklar Spotify, extension-mu masih versi sebelumnya; perbarui lewat toko (biasanya otomatis), baik extension Chrome maupun VS Code. Spotify <strong>mati secara bawaan</strong>:</p>
       <ol>
@@ -78,7 +94,8 @@
       <h2>Video berisi beberapa lagu</h2>
       <p>Untuk penampilan live atau kompilasi yang daftar lagunya ada di deskripsi, panel menampilkan <strong>daftar lagu</strong> di atas dan <strong>lirik satu lagu</strong> di bawahnya. Lagu yang sedang diputar ditandai ▶, dan lirik berganti sendiri saat video berpindah lagu. Klik lagu lain untuk melihat liriknya tanpa mengganggu pemutaran; tombol <strong>Ikuti video</strong> mengembalikan ke lagu yang diputar.</p>
       <p>Waktu mulai bertanda <code>~</code> berarti <strong>perkiraan</strong>: video tanpa timestamp hanya bisa ditebak dari durasi lagu, jadi bisa meleset. Klik baris lirik yang sedang terdengar untuk memperbaikinya.</p>
-      <p>Belum didukung: video berisi beberapa lagu yang daftarnya hanya ada di judul atau di kalimat deskripsi. Panel menampilkan pesan dan kotak cari manual.</p>
+      <p>Bila deskripsi tidak punya daftar, daftar juga dibaca dari judul yang berbentuk <code>Artis - Lagu A x Lagu B</code> (2 sampai 4 lagu), dengan syarat tiap lagu ketemu dan dinyanyikan artis yang disebut judul. Batas antar lagunya hanya perkiraan.</p>
+      <p>Belum didukung: video berisi beberapa lagu yang daftarnya hanya ada di kalimat deskripsi atau di judul dengan bentuk lain. Panel menampilkan pesan dan kotak cari manual.</p>
 
       <h2>Masalah umum</h2>
       <div class="table-scroll">
