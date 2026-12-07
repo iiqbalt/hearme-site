@@ -37,7 +37,18 @@ for (const file of htmlFiles) {
   if (!/<html lang="id"/.test(html)) fail(file, 'butuh <html lang="id">');
   if (!/<title>[^<]{3,}<\/title>/.test(html)) fail(file, "judul kosong");
   if (!is404 && !/<meta name="description" content="[^"]{20,}"/.test(html)) fail(file, "butuh meta description");
-  if (/<script\b/i.test(html)) fail(file, "tidak boleh ada <script>");
+  // Satu-satunya <script> yang boleh: blok data JSON-LD (bukan kode, tidak dijalankan, tidak memuat apa pun).
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (!/\btype="application\/ld\+json"/.test(m[1]) || /\bsrc\s*=/.test(m[1])) fail(file, "tidak boleh ada <script> selain JSON-LD");
+    else {
+      try {
+        JSON.parse(m[2]);
+      } catch {
+        fail(file, "JSON-LD bukan JSON yang valid");
+      }
+    }
+  }
+  if (/<script\b(?![^>]*type="application\/ld\+json")/i.test(html)) fail(file, "tidak boleh ada <script> selain JSON-LD");
   if (/\{\{|\}\}/.test(html)) fail(file, "ada placeholder {{...}} yang belum terisi");
   if (/\sstyle\s*=\s*"[^"]*url\(/i.test(html) || /@import|url\(\s*["']?https?:/i.test(html)) fail(file, "CSS memuat sumber luar");
 
@@ -52,6 +63,8 @@ for (const file of htmlFiles) {
     const external = /^(https?:)?\/\//i.test(target);
     if (external) {
       // Tautan keluar hanya boleh berupa <a>. Sumber luar yang dimuat otomatis melanggar janji tanpa pelacakan.
+      // Pengecualian: <link rel="canonical"> hanya menyebut alamat halaman ini sendiri dan tidak memuat apa pun (diperiksa di bawah).
+      if (name === "link" && a.rel === "canonical") continue;
       if (name !== "a") fail(file, `memuat sumber luar: <${name}> ${target}`);
       if (/[?&](utm_|ref=|source=|fbclid|gclid)/i.test(target)) fail(file, `tautan membawa parameter pelacak: ${target}`);
       continue;
@@ -92,8 +105,70 @@ if (chromeIds.size !== 1 || ![...chromeIds].every((i) => i === CHROME_ID)) fail(
 const mp = new Set([...all.matchAll(/marketplace\.visualstudio\.com\/items\?itemName=([\w.-]+)/g)].map((m) => m[1]));
 if (mp.size !== 1 || ![...mp].every((i) => i === MARKETPLACE_ID)) fail(root, `itemName Marketplace harus ${MARKETPLACE_ID}, ditemukan: ${[...mp].join(", ") || "(tidak ada)"}`);
 
+// SEO: tiap halaman punya alamat kanonik yang benar, pratinjau tautan (Open Graph) yang cocok dengan judul dan deskripsinya,
+// judul tidak kembar, panjang wajar, dan semua halaman ada di sitemap.xml. Kesalahan di sini tidak merusak situs, tetapi
+// membuat mesin pencari atau pratinjau tautan menampilkan hal yang keliru, dan tidak ada yang akan melihatnya sampai terlambat.
+const ORIGIN = "https://iiqbalt.github.io/hearme-site/";
+const SITE_IMAGE = "assets/img/social-preview.png";
+const tagContent = (html, key, value) => {
+  const m = [...html.matchAll(/<meta\b[^>]*>/gi)].map((x) => attrs(x[0])).find((a) => a[key] === value);
+  return m?.content;
+};
+const titles = new Map();
+const pageUrls = [];
+for (const file of htmlFiles) {
+  const rel = relative(root, file).split(sep).join("/");
+  if (rel === "404.html") {
+    if (!/<meta name="robots" content="noindex">/.test(readFileSync(file, "utf8"))) fail(file, "404.html harus noindex");
+    continue;
+  }
+  if (GOOGLE_VERIFY_NAME.test(rel)) continue;
+  const html = readFileSync(file, "utf8");
+  const url = ORIGIN + rel.replace(/index\.html$/, "");
+  pageUrls.push(url);
+
+  const canonical = [...html.matchAll(/<link\b[^>]*>/gi)].map((x) => attrs(x[0])).find((a) => a.rel === "canonical")?.href;
+  if (canonical !== url) fail(file, `canonical harus ${url}, ditemukan: ${canonical ?? "(tidak ada)"}`);
+
+  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "";
+  const description = tagContent(html, "name", "description") ?? "";
+  if (title.length < 10 || title.length > 70) fail(file, `judul ${title.length} karakter; harus 10 sampai 70 supaya tidak terpotong di hasil pencarian`);
+  if (description.length < 50 || description.length > 160) fail(file, `deskripsi ${description.length} karakter; harus 50 sampai 160`);
+  if (titles.has(title)) fail(file, `judul sama dengan ${titles.get(title)}: ${title}`);
+  titles.set(title, rel);
+
+  if (tagContent(html, "property", "og:title") !== title) fail(file, "og:title harus sama dengan <title>");
+  if (tagContent(html, "property", "og:description") !== description) fail(file, "og:description harus sama dengan meta description");
+  if (tagContent(html, "property", "og:url") !== url) fail(file, `og:url harus ${url}`);
+  if (tagContent(html, "property", "og:type") !== "website") fail(file, "og:type harus website");
+  if (tagContent(html, "property", "og:site_name") !== "HearMe") fail(file, "og:site_name harus HearMe");
+  if (tagContent(html, "property", "og:locale") !== "id_ID") fail(file, "og:locale harus id_ID");
+  if (tagContent(html, "name", "twitter:card") !== "summary_large_image") fail(file, "twitter:card harus summary_large_image");
+  if (!tagContent(html, "property", "og:image:alt")) fail(file, "og:image:alt kosong");
+  if (tagContent(html, "property", "og:image") !== ORIGIN + SITE_IMAGE) fail(file, `og:image harus ${ORIGIN + SITE_IMAGE}`);
+  const w = Number(tagContent(html, "property", "og:image:width"));
+  const h = Number(tagContent(html, "property", "og:image:height"));
+  const imagePath = join(root, SITE_IMAGE);
+  if (!existsSync(imagePath)) fail(file, `gambar pratinjau tidak ada: ${SITE_IMAGE}`);
+  else {
+    // Ukuran yang diumumkan harus ukuran PNG sebenarnya (IHDR: lebar dan tinggi, 4 byte tiap satu, mulai byte ke-16).
+    const png = readFileSync(imagePath);
+    if (png.readUInt32BE(16) !== w || png.readUInt32BE(20) !== h) fail(file, `og:image:width/height (${w}x${h}) tidak sama dengan PNG (${png.readUInt32BE(16)}x${png.readUInt32BE(20)})`);
+  }
+}
+
+const sitemapPath = join(root, "sitemap.xml");
+if (!existsSync(sitemapPath)) fail(sitemapPath, "sitemap.xml wajib ada");
+else {
+  const xml = readFileSync(sitemapPath, "utf8");
+  const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?\s*<\/url>/g)];
+  const locs = entries.map((e) => e[1]);
+  if ([...locs].sort().join("\n") !== [...pageUrls].sort().join("\n")) fail(sitemapPath, `isi sitemap harus persis halaman situs.\n    sitemap: ${locs.join(", ")}\n    halaman: ${pageUrls.join(", ")}`);
+  for (const e of entries) if (e[2] !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(e[2])) fail(sitemapPath, `lastmod harus YYYY-MM-DD: ${e[1]} (${e[2]})`);
+}
+
 // Berkas wajib.
-for (const f of [".nojekyll", "index.html", "404.html", "privasi/index.html", "bantuan/index.html", "perkembangan/index.html", "assets/style.css", "assets/logo.svg"]) {
+for (const f of [".nojekyll", "index.html", "404.html", "sitemap.xml", "privasi/index.html", "bantuan/index.html", "perkembangan/index.html", "assets/style.css", "assets/logo.svg", SITE_IMAGE]) {
   if (!existsSync(join(root, f))) fail(join(root, f), "berkas wajib tidak ada");
 }
 
