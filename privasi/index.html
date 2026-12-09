@@ -40,7 +40,7 @@
   <div class="wrap">
     <div class="measure">
       <h1>Kebijakan Privasi HearMe</h1>
-      <p class="meta">Terakhir diperbarui: 2026-12-01</p>
+      <p class="meta">Terakhir diperbarui: 2026-12-09</p>
 
       <p>HearMe adalah dua extension yang bekerja berpasangan: extension <strong>Chrome</strong> (membaca lagu atau video yang sedang diputar di YouTube dan, bila kamu menyalakannya, di Spotify Web Player) dan extension <strong>VS Code</strong> (mencari dan menampilkan liriknya). Dokumen ini menjelaskan data apa yang disentuh dan ke mana perginya.</p>
 
@@ -66,6 +66,7 @@
       <p>Ia <strong>tidak</strong> membaca akun, kata sandi, riwayat penelusuran, isi komentar, daftar putar, pustaka, atau bagian lain dari halaman Spotify. Ia tidak mengunduh atau merekam audio, tidak menghubungi Spotify, dan tidak menyimpan atau meneruskan konten Spotify selain judul dan artis lagu untuk mencari lirik (lihat di bawah). Ia tidak mengubah halaman Spotify.</p>
       <p>Semua yang dibaca dikirim ke <strong>server lokal HearMe di komputer yang sama</strong> (<code>127.0.0.1</code>), yang dijalankan oleh extension VS Code. Data itu tidak dikirim ke server jarak jauh milik HearMe, karena HearMe tidak punya server.</p>
       <p>Popup ikon HearMe menampilkan apa yang sedang diputar. Untuk itu ia menanyai tab YouTube dan Spotify yang terbuka, dan memeriksa apakah server lokal menyala. Hasilnya hanya ditampilkan di popup; tidak disimpan dan tidak dikirim ke mana pun.</p>
+      <p><strong>Panel lirik di Chrome</strong> (panel samping, jendela terpisah, atau jendela melayang) menampilkan lirik yang dikirim server lokal. Panel ini tersambung hanya ke server lokal di komputermu (<code>127.0.0.1</code>), tidak ke internet. Kata yang kamu ketik di kotak Cari panel dikirim ke server lokal yang sama (lihat di bawah).</p>
 
       <h2>Spotify dan syarat penggunaannya</h2>
       <p>Spotify melarang akses otomatis ke layanannya untuk melihat atau mengumpulkan informasi (User Guidelines Spotify). HearMe hanya membaca lagu yang sedang tampil di tab Spotify milikmu dan tidak menyalin atau menyimpan konten Spotify, tetapi Spotify belum menyatakan apakah pembacaan seperti ini diperbolehkan. Spotify bisa menganggapnya pelanggaran syarat penggunaan dan, dalam kasus terburuk, menindak akun Spotify-mu. Menyalakan fitur Spotify adalah pilihanmu dan menjadi risiko pribadimu. Karena itu fitur ini mati secara bawaan, dan HearMe menampilkan pemberitahuan ini sebelum kamu menyalakannya. HearMe tidak berafiliasi dengan, dan tidak didukung oleh, Spotify.</p>
@@ -74,7 +75,7 @@
       <p>Server lokal membuat dua jenis permintaan ke internet:</p>
       <ol>
         <li><strong>youtube.com</strong>: membuka halaman <code>watch?v=&lt;ID video&gt;</code> untuk membaca judul, kategori, durasi, dan deskripsi video. Yang dikirim: ID video. Hanya untuk video YouTube; lagu Spotify tidak memicu permintaan ini.</li>
-        <li><strong>lrclib.net</strong> (<a href="https://lrclib.net">LRCLIB</a>, basis data lirik komunitas): mencari lirik. Yang dikirim: judul dan artis lagu (untuk video YouTube sudah dibersihkan dari judul video; untuk Spotify diambil dari info lagu).</li>
+        <li><strong>lrclib.net</strong> (<a href="https://lrclib.net">LRCLIB</a>, basis data lirik komunitas): mencari lirik. Yang dikirim: judul dan artis lagu (untuk video YouTube sudah dibersihkan dari judul video; untuk Spotify diambil dari info lagu), atau kata yang kamu ketik di kotak Cari panel.</li>
       </ol>
       <p>HearMe tidak membuat permintaan apa pun ke Spotify.</p>
       <p>Seperti setiap permintaan web, kedua layanan itu melihat alamat IP dan jenis peramban yang dipakai. Kebijakan privasi masing-masing berlaku untuk bagian itu.</p>
@@ -83,8 +84,9 @@
       <ul>
         <li><strong>Cache lirik</strong> di <code>~/.hearme/cache</code> (satu berkas per video atau lagu): pengenalnya, judul, hasil pencarian, dan lirik yang ditemukan. Untuk lagu Spotify, pengenalnya berupa kode yang dihitung dari artis dan judul.</li>
         <li><strong>Preferensimu</strong> di penyimpanan VS Code: koreksi sinkron per lagu, ukuran huruf, pilihan romaji, dan keadaan daftar lagu.</li>
+        <li><strong>Pengaturan panel Chrome</strong> di penyimpanan lokal extension Chrome (<code>localStorage</code>): ukuran huruf, pilihan romaji dan gulir otomatis, keadaan daftar lagu dan petunjuk, dan pemberitahuan beda versi yang sudah kamu tutup. Isinya tidak memuat video atau lagu yang kamu putar. Koreksi sinkron per lagu tidak disimpan di Chrome: ia disimpan di VS Code dan diteruskan ke panel Chrome lewat server lokal, dan di panel Chrome maupun di server hanya ada di memori selama berjalan.</li>
       </ul>
-      <p>Semuanya tetap di komputermu. Kamu bisa menghapus cache dengan menghapus folder itu, dan preferensi hilang saat extension dihapus.</p>
+      <p>Semuanya tetap di komputermu. Kamu bisa menghapus cache dengan menghapus folder itu; preferensi VS Code hilang saat extension VS Code dihapus, dan pengaturan panel Chrome hilang saat extension Chrome dihapus.</p>
 
       <h2>Izin extension Chrome</h2>
       <div class="table-scroll">
@@ -95,6 +97,7 @@
             <tr><td><code>http://127.0.0.1/*</code></td><td>mengirim info video atau lagu ke server lokal di komputermu sendiri</td></tr>
             <tr><td><code>https://open.spotify.com/*</code> (<strong>opsional</strong>, diminta saat kamu menyalakan saklar Spotify)</td><td>membaca lagu yang diputar di Spotify Web Player</td></tr>
             <tr><td><code>scripting</code></td><td>memasukkan skrip pembaca ke tab YouTube yang sudah terbuka saat extension baru dipasang, dan mendaftarkan serta memasukkan skrip pembaca Spotify setelah kamu memberi izin Spotify, supaya tidak perlu memuat ulang tab</td></tr>
+            <tr><td><code>sidePanel</code></td><td>menampilkan panel lirik di panel samping Chrome. Jendela terpisah dan jendela melayang tidak memerlukan izin</td></tr>
           </tbody>
         </table>
       </div>
